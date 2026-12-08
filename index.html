@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고리 롤러코스터 실험실 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="외울 문장, 고리 롤러코스터, 진자, OX 퀴즈로 알아보는 역학적 에너지 보존">
+<script>
+/* ===== OX 퀴즈 : [문제, 정답, 풀이] — 여기만 고치면 퀴즈가 바뀌어요 (12쪽 OX와 같게) ===== */
+const QS=[
+ ['내리막을 내려가는 쇠구슬은 위치 에너지가 운동 에너지로 바뀌어 빨라진다.','O','내리막에서는 위치 에너지가 운동 에너지로 바뀌어 빨라져요.'],
+ ['마찰이 없으면, 위치 에너지와 운동 에너지의 합은 늘 같다.','O','이것이 역학적 에너지 보존이에요. 위치 에너지가 줄어든 만큼 운동 에너지가 늘어나요.'],
+ ['출발점과 고리 꼭대기가 같은 높이면, 쇠구슬은 고리를 돌 수 있다.','X','꼭대기에서도 움직일 운동 에너지가 남아야 해요.'],
+ ['레일 위의 쇠구슬은 맨 아래에서 가장 느리다.','X','맨 아래에서 가장 빨라요.'],
+ ['롤러코스터의 고리와 뒤쪽 언덕은 첫 언덕보다 낮게 만든다.','O','열차는 첫 언덕에서 얻은 에너지보다 많은 에너지를 가질 수 없어요.']
+];
+/* ===== 외울 문장 : [ ] 안 = 빈칸 정답(차례대로) · WORDS = 낱말 단추(헷갈리는 낱말 포함) · SHINT = 빈칸마다 틀렸을 때 도움말 ===== */
+const SENT='역학적 에너지 보존 : [마찰]이 없으면, [위치] 에너지와 [운동] 에너지의 [합]이 늘 같은 것';
+const WORDS=['마찰','위치','운동','합','전기','곱'];
+const SHINT=['쇠구슬과 레일이 서로 비벼지는 것을 무엇이라고 할까요?','높은 곳에 있는 물체가 가진 에너지는 무슨 에너지일까요?','움직이는 물체가 가진 에너지는 무슨 에너지일까요?','두 에너지를 더한 것을 무엇이라고 할까요?'];
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#13294b; --navy-d:#0a1a33; --navy-s:#eef2f8; --mid:#c5cfdd; --line:#dfe5ee;
+  --teal:#0e9f97; --teal-d:#0a726c; --teal-s:#e0f6f4;
+  --orange:#ff7b1c; --orange-d:#c25300; --orange-s:#fff1e4;
+  --ruby:#c8283a; --ink:#22293a; --sub:#5f6b7d; --gray:#a9b6c8;
+  --blue:#2f7de1; --pod:#7cbf4a; --pod-d:#4f8f2a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500;background:#fff}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+.jua,header,nav,.bbtn,.msg,.sent,.read,.quiz,footer,.lab{font-family:"Jua",sans-serif}
+
+.bbtn{font-size:21px;min-height:60px;padding:8px 18px;color:#fff;background:var(--navy);border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 5px 0 var(--navy-d);word-break:keep-all;line-height:1.15}
+.bbtn:active{transform:translateY(3px)}
+.bbtn.orange{background:var(--orange);color:#3b1700;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 var(--orange-d)}
+.bbtn.white{background:#fff;color:var(--navy);box-shadow:0 4px 0 var(--mid);border:3px solid var(--mid)}
+.bbtn.on{background:var(--teal-s);color:var(--teal-d);border-color:var(--teal);box-shadow:0 4px 0 var(--teal)}
+.bbtn:disabled{opacity:.4;cursor:default}
+
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 3px 0 var(--line);padding:8px 16px}
+.head-in{max-width:1366px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.titles{flex:1;min-width:0}
+.brand{font-size:15px;color:var(--sub)}
+h1{margin:0;font-weight:400;font-size:clamp(21px,4vw,32px);color:var(--navy);line-height:1.15;word-break:keep-all}
+.share{font-size:18px;min-height:52px;padding:6px 20px;flex:none}
+
+nav{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{position:relative;min-height:58px;border-radius:18px;background:var(--navy-s);font-size:clamp(15px,2.2vw,21px);line-height:1.15;padding:4px 2px;
+  border:3px solid transparent;word-break:keep-all;text-align:center;color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.tab .star{position:absolute;top:-10px;right:-2px;font-size:22px;color:var(--orange);display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{flex:1;max-width:1366px;width:100%;margin:0 auto;padding:10px 12px 14px;overflow-x:hidden;overflow-x:clip}
+.panel{display:none}
+.panel.on{display:block;animation:fadein .3s}
+.msg{background:var(--navy-s);border-radius:18px;padding:9px 16px;font-size:clamp(17px,2.3vw,21px);line-height:1.35;word-break:keep-all;min-height:calc(2.7em + 18px)}
+.msg b{font-weight:400;color:var(--orange-d)}
+.msg.warn{background:var(--orange-s);animation:shake .4s}
+.msg.good{background:var(--teal-s)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
+
+/* 1 외울 문장 */
+.memo{display:grid;gap:12px;max-width:940px;margin:0 auto}
+.sent{background:#fff;border:3px solid var(--line);border-radius:24px;padding:20px 16px;font-size:clamp(22px,3.4vw,32px);line-height:1.75;text-align:center;word-break:keep-all;color:var(--ink);transition:background .3s}
+.sent .term{color:var(--navy)}
+.slot{display:inline-block;min-width:3em;padding:0 .25em;margin:0 .08em;border-bottom:4px solid var(--mid);color:var(--teal-d);line-height:1.25}
+.slot.cur{border-color:var(--orange);background:var(--orange-s);border-radius:10px 10px 0 0}
+.slot.ok{border-color:var(--teal);animation:pop .4s}
+.sent.solved{background:var(--teal-s);border-color:var(--teal);font-size:clamp(26px,4.4vw,42px);line-height:1.5;padding:26px 18px}
+.sent.solved .slot{border:0;background:none;min-width:0;padding:0;margin:0;color:var(--orange-d)}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:5px}
+.words .bbtn{font-size:clamp(20px,3vw,26px);padding:6px}
+.words .bbtn.on{opacity:1}
+.read{display:none;text-align:center}
+.read.on{display:block;animation:fadein .4s}
+.read p{font-size:clamp(23px,3.4vw,30px);color:var(--navy);margin:2px 0 12px}
+.dots{display:flex;gap:16px;justify-content:center}
+.dots button{width:74px;height:74px;border-radius:50%;border:4px solid var(--mid);background:#fff;font-family:"Jua",sans-serif;font-size:20px;color:var(--sub);box-shadow:0 4px 0 var(--mid);line-height:1.1}
+.dots button.on{background:var(--orange);border-color:var(--orange-d);color:#fff;box-shadow:0 4px 0 var(--orange-d);animation:pop .4s}
+
+/* 2 롤러코스터 · 3 진자 */
+.lab{display:grid;gap:10px;max-width:1240px;margin:0 auto}
+.scene{position:relative;background:linear-gradient(#eef5ff,#fbfdff);border:3px solid var(--line);border-radius:24px;overflow:hidden;min-width:0}
+.scene svg{display:block;width:100%;height:auto;font-family:"Jua",sans-serif}
+.slow{position:absolute;right:14px;top:8px;font-size:15px;color:var(--sub)}
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:12px}
+.ebars{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto auto;gap:6px 10px;background:#fff;border:3px solid var(--line);border-radius:24px;padding:12px 12px 8px}
+.tube{position:relative;min-height:150px;background:var(--navy-s);border-radius:10px;display:flex;flex-direction:column-reverse;overflow:hidden}
+.tube i{display:block;flex:none}
+.tube .pe{background:var(--blue)} .tube .ke{background:var(--orange)}
+.tube .lost{background:repeating-linear-gradient(45deg,#bcc4cf 0 6px,#a4adba 6px 12px)}
+.tube .outl{position:absolute;left:0;right:0;bottom:0;border:4px solid var(--navy);border-radius:10px}
+.ebars>span{text-align:center;font-size:17px;line-height:1.1;word-break:keep-all;color:var(--navy)}
+.lostcap{grid-column:1/-1;margin:0;font-size:15px;color:var(--sub);text-align:center;visibility:hidden}
+.lostcap.on{visibility:visible}
+.lostcap i{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:5px;border-radius:3px;background:#a4adba}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.hgt{flex:1 1 300px;display:flex;flex-direction:column;font-size:21px;color:var(--navy)}
+.hgt b{font-weight:400;color:var(--orange-d);font-size:1.3em}
+.seg{display:flex;gap:8px}
+.seg .bbtn{font-size:20px;padding:6px 14px}
+.go{min-width:150px;font-size:24px;min-height:64px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#bcd3ef,var(--blue))}
+input[type=range]::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#bcd3ef,var(--blue))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;margin-top:-17px;border-radius:50%;background:var(--orange);border:6px solid #fff;box-shadow:0 0 0 3px var(--orange-d),0 4px 0 3px var(--orange-d)}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--orange);border:6px solid #fff;box-shadow:0 0 0 3px var(--orange-d)}
+.pbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:12px;align-items:start}
+.pbox .scene svg{max-height:calc(100dvh - 250px);min-height:300px}
+.pside{display:grid;gap:12px}
+.watch{background:var(--navy);color:#fff;border-radius:24px;padding:6px 16px 10px;text-align:center}
+.watch p{margin:0}
+.watch p b{font-weight:400;font-size:clamp(46px,6vw,62px);line-height:1.1}
+.watch small{font-size:22px;margin-left:6px}
+.watch div{font-size:22px}
+.watch div b{font-weight:400;font-size:36px;color:#ffd36b}
+.opt{display:grid;grid-template-columns:62px repeat(3,1fr);gap:8px;align-items:center}
+.opt.w{grid-template-columns:62px repeat(2,1fr)}
+.opt>span{font-size:19px;color:var(--navy);word-break:keep-all;line-height:1.1}
+.opt .bbtn{font-size:20px;padding:4px 6px;min-height:56px}
+.pside .row .bbtn{flex:1}
+.rec{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:19px;text-align:center}
+.rec th{font-weight:400;color:var(--sub);font-size:16px}
+.rec td{background:var(--navy-s);padding:6px 4px}
+.rec td:first-child{border-radius:10px 0 0 10px} .rec td:last-child{border-radius:0 10px 10px 0;color:var(--orange-d)}
+.rec .emp td{background:none;color:var(--gray);font-size:16px}
+
+/* 4 OX 퀴즈 */
+.score{font-size:21px;color:var(--sub);text-align:center}
+.score b{font-weight:400;color:var(--orange-d);font-size:1.3em}
+.quiz{max-width:820px;margin:0 auto;text-align:center}
+.qq{background:var(--navy-s);border-radius:24px;padding:16px;margin:8px 0;font-size:clamp(22px,3.4vw,32px);line-height:1.35;word-break:keep-all;min-height:124px;display:grid;place-items:center}
+.ox{display:flex;gap:18px;justify-content:center}
+.ox button{width:min(42%,200px);height:clamp(92px,16vh,140px);border-radius:28px;font-size:clamp(62px,12vw,90px);line-height:1;color:#fff}
+.ox .o{background:var(--navy);box-shadow:0 7px 0 var(--navy-d)}
+.ox .x{background:var(--orange);color:#3b1700;box-shadow:0 7px 0 var(--orange-d)}
+.ox button:active{transform:translateY(4px)}
+.ox button:disabled{opacity:.4}
+.fb{min-height:4.2em;margin:14px 0 10px;font-size:clamp(18px,2.6vw,23px);line-height:1.4;word-break:keep-all}
+.fb.good{color:var(--teal-d)}.fb.bad{color:var(--ruby)}
+
+footer{background:var(--navy-s);padding:8px 12px;text-align:center;font-size:15px;color:var(--navy);line-height:1.35;word-break:keep-all}
+footer span{display:inline-block;margin:0 6px}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;padding:12px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99;white-space:nowrap}
+.toast.on{opacity:1}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:98}
+.conf{position:absolute;top:-20px;width:13px;height:13px;animation:fall linear forwards}
+.spk{position:absolute;font-size:26px;transform:translate(-50%,-50%);animation:spk .7s ease-out forwards}
+.shake{animation:shake .4s}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes spk{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3);opacity:0}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+@media (min-width:900px) and (orientation:landscape){
+  header{padding:6px 18px}.head-in{flex-wrap:nowrap}.titles{flex:none}
+  nav{order:0;flex:1 1 auto;max-width:760px;margin:0 auto}
+  .tab{min-height:50px;font-size:22px}
+  main{padding:10px 16px 8px}
+  .sent{font-size:36px}.sent.solved{font-size:42px}.words .bbtn{font-size:28px;min-height:70px}
+  .qq{font-size:34px}.fb{font-size:24px}
+  footer{padding:5px 12px}
+}
+@media (max-width:560px){.share{font-size:16px;padding:6px 14px;min-height:50px}}
+@media (max-width:760px){
+  .cbox,.pbox{grid-template-columns:1fr}
+  .tube{min-height:90px}
+  .pbox .scene svg{max-height:44vh;min-height:0}
+  .slow{font-size:13px;right:10px;top:4px}
+  .seg,.go{flex:1 1 100%} .seg .bbtn{flex:1}
+  #coaster text{font-size:3.8px}
+}
+</style>
+</head>
+<body>
+<header><div class="head-in">
+  <div class="titles"><div class="brand">어게인 실험과학 수학학원</div><h1>고리 롤러코스터 실험실</h1></div>
+  <nav>
+    <button class="tab on" data-t="0">외울 문장<span class="star">★</span></button>
+    <button class="tab" data-t="1">롤러코스터<span class="star">★</span></button>
+    <button class="tab" data-t="2">진자<span class="star">★</span></button>
+    <button class="tab" data-t="3">OX 퀴즈<span class="star">★</span></button>
+  </nav>
+  <button class="bbtn orange share" id="share">공유하기</button>
+</div></header>
+
+<main>
+<!-- 1 외울 문장 -->
+<section class="panel on">
+  <div class="memo">
+    <div class="msg" id="m0" aria-live="polite"></div>
+    <div class="sent" id="sent"></div>
+    <div class="words" id="words"></div>
+    <div class="read" id="read">
+      <p>소리 내어 세 번 읽어요</p>
+      <div class="dots" id="dots"><button>1번</button><button>2번</button><button>3번</button></div>
+    </div>
+    <div class="row"><button class="bbtn white" id="r0">다시 하기</button></div>
+  </div>
+</section>
+
+<!-- 2 롤러코스터 -->
+<section class="panel">
+  <div class="lab">
+    <div class="msg" id="m1" aria-live="polite"></div>
+    <div class="cbox">
+      <div class="scene"><svg id="coaster" viewBox="-17 -4 135 54" role="img" aria-label="옆에서 본 고리 롤러코스터"></svg><span class="slow">실제보다 3배 느리게 보여 줘요</span></div>
+      <div class="ebars">
+        <div class="tube"><i class="pe" id="bPE"></i></div>
+        <div class="tube"><i class="ke" id="bKE"></i></div>
+        <div class="tube"><i class="pe" id="sPE"></i><i class="ke" id="sKE"></i><i class="lost" id="sL"></i><b class="outl" id="sO"></b></div>
+        <span>위치 에너지</span><span>운동 에너지</span><span>합</span>
+        <p class="lostcap" id="lcap"><i></i>열과 소리로 바뀜</p>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label class="hgt"><span>출발 높이 <b id="hv">20</b>cm <span id="ha"></span></span><input type="range" id="h" min="10" max="40" step="1" value="20"></label>
+      <div class="seg"><button class="bbtn white on" id="f0">마찰 없음</button><button class="bbtn white" id="f1">마찰 있음</button></div>
+      <button class="bbtn orange go" id="go1">놓기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 진자 -->
+<section class="panel">
+  <div class="lab">
+    <div class="msg" id="m2" aria-live="polite"></div>
+    <div class="pbox">
+      <div class="scene"><svg id="pend" viewBox="-37 -8 72 60" role="img" aria-label="스탠드에 매단 진자"></svg></div>
+      <div class="pside">
+        <div class="watch"><p><b id="tm">0.00</b><small>초</small></p><div>왕복 <b id="cnt">0</b> / 10번</div></div>
+        <div class="opt" id="oL"><span>실 길이</span><button class="bbtn white" data-v="10">10cm</button><button class="bbtn white" data-v="20">20cm</button><button class="bbtn white on" data-v="40">40cm</button></div>
+        <div class="opt w" id="oW"><span>추</span><button class="bbtn white on" data-v="0">가벼운 추</button><button class="bbtn white" data-v="1">무거운 추</button></div>
+        <div class="row"><button class="bbtn orange go" id="go2">놓기</button><button class="bbtn white" id="skip">건너뛰고 결과 보기</button></div>
+        <table class="rec"><thead><tr><th>실 길이</th><th>추</th><th>10번 왕복 시간</th></tr></thead><tbody id="rec"><tr class="emp"><td colspan="3">10번 왕복이 끝나면 여기에 적혀요</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 OX 퀴즈 -->
+<section class="panel">
+  <div class="quiz">
+    <div class="score"><span id="qn">1</span> / 5 번째 문제 · 점수 <b id="sc">0</b>점</div>
+    <div class="qq" id="q"></div>
+    <div class="ox" id="ox"><button class="o" data-a="O">O</button><button class="x" data-a="X">X</button></div>
+    <div class="fb" id="qfb"></div>
+    <div class="row"><button class="bbtn" id="next" style="display:none">다음 문제</button></div>
+  </div>
+</section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span><span>교육문의 010.2976.5774</span></footer>
+<div class="fx" id="fx"></div>
+<div class="toast" id="toast">주소가 복사됐어요</div>
+
+<script>
+/* 물리 시작 — 단위 cm · 초. 쇠구슬은 레일 위를 미끄러지는 점으로 봄. 에너지는 '높이(cm)'로 셈 */
+const G=980, R=10, LX=72, TOP=44, RW=60, CUPX=107, BR=1.6;
+const FRIC=0.06; /* 마찰 있음 : 1cm 갈 때마다 역학적 에너지가 높이 0.06cm만큼 줄어듦 (마찰 없음 25cm → 있음 31cm에서 처음 통과하게 맞춘 값) */
+const P=[]; /* 레일 : 출발 언덕(내리막) → 평지 → 고리(지름 20cm) → 나가는 길 → 종이컵 */
+for(let i=0;i<=1200;i++){ const x=RW*i/1200; P.push([x,TOP/2*(1+Math.cos(Math.PI*x/RW))]); }
+for(let x=RW+0.2;x<LX-0.01;x+=0.2) P.push([x,0]);
+const L0=P.length; for(let i=0;i<=1260;i++){ const a=2*Math.PI*i/1260; P.push([LX+R*Math.sin(a),R-R*Math.cos(a)]); }
+const L1=P.length-1; for(let x=LX+0.2;x<=CUPX+1;x+=0.2) P.push([x,0]);
+const S=[0]; for(let i=1;i<P.length;i++) S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+const SL0=S[L0], SL1=S[L1], SEND=S[S.length-1];
+function at(s){
+  s=Math.max(0,Math.min(SEND,s)); let lo=0,hi=S.length-1;
+  while(hi-lo>1){ const m=(lo+hi)>>1; if(S[m]<=s) lo=m; else hi=m; }
+  const a=P[lo], b=P[hi], d=S[hi]-S[lo], t=(s-S[lo])/d;
+  return {x:a[0]+(b[0]-a[0])*t, y:a[1]+(b[1]-a[1])*t, tx:(b[0]-a[0])/d, ty:(b[1]-a[1])/d};
+}
+function sAt(h){ let i=0; while(P[i+1][1]>h) i++; return S[i]+(S[i+1]-S[i])*(P[i][1]-h)/(P[i][1]-P[i+1][1]); }
+function newRun(h,fr){ return {s:sAt(h),v:0,E:h,E0:h,k:fr?FRIC:0,mode:'track',res:'',t:0}; }
+/* res : pass(고리 통과) · fall(꼭대기 전에 떨어짐) · back(못 올라가고 미끄러져 내려옴) */
+function step(r,dt){
+  r.t+=dt; if(r.t>40) r.mode='done';
+  if(r.mode==='fly'){ r.vy-=G*dt; r.x+=r.vx*dt; r.y+=r.vy*dt; if(r.y<=0){ r.y=0; r.mode='done'; } return; }
+  if(r.mode!=='track') return;
+  const a=at(r.s), sg=Math.sign(r.v), v1=r.v+(-G*a.ty-sg*G*r.k)*dt, ds=v1*dt;
+  let turn=sg!==0&&Math.sign(v1)!==sg;
+  r.s+=ds; r.E-=r.k*Math.abs(ds);
+  const b=at(r.s), ke=r.E-b.y;
+  if(ke<0){ r.s-=ds; r.E+=r.k*Math.abs(ds); r.v=0; turn=sg!==0; }
+  else r.v=Math.abs(v1)<2*G*dt?v1:Math.sign(v1)*Math.sqrt(2*G*ke); /* 멈추기 직전엔 그대로, 아니면 에너지로 빠르기를 맞춤 */
+  if(turn){
+    if(!r.res&&r.s>SL0&&r.s<SL1) r.res='back';
+    else if(r.res==='back'&&r.s<SL0) r.mode='done';
+  }
+  if(r.s>SL0&&r.s<SL1&&r.v>0){ /* 고리 안쪽 : 레일이 쇠구슬을 누르는 힘이 0보다 작아지면 떨어짐 */
+    const th=(r.s-SL0)/(SL1-SL0)*2*Math.PI, N=r.v*r.v/R+G*Math.cos(th);
+    if(N<-1){ Object.assign(r,{mode:'fly',res:'fall',x:b.x,y:b.y,vx:r.v*b.tx,vy:r.v*b.ty,nx:-b.ty,ny:b.tx}); return; }
+  }
+  if(!r.res&&r.s>=SL1) r.res='pass';
+  if(b.x>=CUPX&&r.s>SL1){ r.mode='done'; r.cup=true; }
+  if(r.k&&Math.abs(r.v)<2*G*dt&&Math.abs(b.ty)<=r.k) r.mode='done'; /* 마찰로 평평한 곳에 멈춤 */
+}
+/* 물리 끝 */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- 소리 ---------- */
+let ac, muted=false;
+function audio(){ if(!ac){const A=window.AudioContext||window.webkitAudioContext; if(A) ac=new A();} if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+function tone(freq,dur,vol,type='sine',when=0,freqEnd){
+  if(muted) return; const a=audio(); if(!a) return;
+  const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+when;
+  o.type=type; o.frequency.setValueAtTime(freq,t); if(freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.05);
+}
+const cheer=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,.2,'triangle',i*.09));
+const ding=()=>[784,1047].forEach((f,i)=>tone(f,.16,.18,'triangle',i*.08));
+const boo=()=>tone(220,.3,.14,'sawtooth',0,140);
+const tick=()=>tone(520,.09,.07,'triangle');
+
+/* ---------- 보상 ---------- */
+function confetti(n=40){
+  const cols=['#13294b','#0e9f97','#ff7b1c','#ffd84d','#7cbf4a','#2f7de1'];
+  for(let i=0;i<n;i++){ const d=document.createElement('div'); d.className='conf';
+    d.style.left=Math.random()*100+'vw'; d.style.background=cols[i%6]; d.style.borderRadius=i%2?'50%':'3px';
+    d.style.animationDuration=1+Math.random()*.8+'s'; d.style.animationDelay=Math.random()*.2+'s';
+    $('#fx').appendChild(d); setTimeout(()=>d.remove(),2200); }
+}
+function sparkle(el){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<10;i++){ const s=document.createElement('div'), a=i/10*2*Math.PI, d=46+Math.random()*34;
+    s.className='spk'; s.textContent='✦'; s.style.color=i%2?'#ff7b1c':'#0e9f97';
+    s.style.left=r.left+r.width/2+'px'; s.style.top=r.top+r.height/2+'px';
+    s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px');
+    $('#fx').appendChild(s); setTimeout(()=>s.remove(),750); }
+}
+const shake=el=>{ el.classList.remove('shake'); void el.getBoundingClientRect(); el.classList.add('shake'); };
+const shuffle=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const tabs=$$('.tab'), panels=$$('.panel');
+function done(i){ if(tabs[i].classList.contains('done')) return; tabs[i].classList.add('done'); confetti(); cheer(); }
+function msg(id,html,cls=''){ const m=$(id); m.className='msg '+cls; m.innerHTML=html; }
+
+/* ---------- 탭 ---------- */
+function openTab(t){ tabs.forEach((x,i)=>x.classList.toggle('on',i===t)); panels.forEach((p,i)=>p.classList.toggle('on',i===t)); }
+tabs.forEach(b=>b.onclick=()=>{ openTab(+b.dataset.t); audio(); });
+
+/* ---------- 공유 ---------- */
+$('#share').onclick=async()=>{
+  const url=location.href;
+  if(navigator.share){ try{ await navigator.share({title:document.title,url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const el=$('#toast'); el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),1800);
+};
+
+/* ---------- 1 외울 문장 ---------- */
+const SLOTS=[...SENT.matchAll(/\[(.+?)\]/g)].map(m=>m[1]);
+const [TERM,BODY]=SENT.split(' : ');
+$('#sent').innerHTML=`<span class="term">${TERM}</span> : `+BODY.replace(/\[(.+?)\]/g,'<span class="slot"></span>');
+let si=0, reads=0;
+function slots0(){ $$('#sent .slot').forEach((s,i)=>{ s.textContent=i<si?SLOTS[i]:' '; s.className='slot'+(i<si?' ok':i===si?' cur':''); }); }
+function start0(){
+  si=0; reads=0; $('#sent').classList.remove('solved'); $('#read').classList.remove('on'); $('#words').style.display='';
+  $$('#dots button').forEach(b=>b.classList.remove('on'));
+  $('#words').innerHTML=shuffle(WORDS).map(w=>`<button class="bbtn white">${w}</button>`).join('');
+  $$('#words button').forEach(b=>b.onclick=()=>pick0(b));
+  slots0(); msg('#m0','외울 문장의 빈칸을 채워요. <b>주황 빈칸</b>에 들어갈 낱말을 눌러요.');
+}
+function pick0(b){
+  if(b.textContent!==SLOTS[si]){ shake(b); boo(); msg('#m0','아쉬워요. '+SHINT[si],'warn'); return; }
+  b.classList.add('on'); b.disabled=true; si++; slots0();
+  if(si<SLOTS.length){ ding(); msg('#m0',`딩동댕! 이제 ${si+1}번째 빈칸이에요.`,'good'); return; }
+  $('#words').style.display='none'; $('#sent').classList.add('solved'); $('#read').classList.add('on');
+  msg('#m0','딩동댕! 외울 문장을 완성했어요. 큰 소리로 세 번 읽고, 읽을 때마다 동그라미를 눌러요.','good');
+  sparkle($('#sent')); done(0);
+}
+$$('#dots button').forEach(b=>b.onclick=()=>{
+  if(reads>=3) return; $$('#dots button')[reads++].classList.add('on');
+  if(reads<3){ ding(); return; }
+  sparkle($('#dots')); confetti(14); cheer();
+  msg('#m0','세 번 다 읽었어요! 이제 「롤러코스터」에서 쇠구슬을 직접 굴려 봐요.','good');
+});
+$('#r0').onclick=()=>{ start0(); tick(); };
+start0();
+
+/* ---------- 2 롤러코스터 ---------- */
+const SLOW=1/3, Y=y=>+(46-y).toFixed(2);
+let H=20, FR=0, run=null, raf=0, last=0;
+(function scene(){
+  const d='M'+P.filter((p,i)=>i%3===0||i===P.length-1).map(p=>p[0].toFixed(2)+' '+Y(p[1])).join('L');
+  const xa=at(sAt(20)).x, T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+  let ruler=''; for(let h=0;h<=40;h+=5) ruler+=`<line x1="${h%10?-9:-10}" x2="-8" y1="${Y(h)}" y2="${Y(h)}"/>`+(h%10?'':T(-11,Y(h)+1.1,h,'text-anchor="end"'));
+  $('#coaster').innerHTML=`
+  <defs><radialGradient id="steel" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9c3cf"/><stop offset="1" stop-color="#4b5666"/></radialGradient></defs>
+  <rect x="-3" y="46" width="121" height="2.6" rx=".6" fill="#dcbc80" stroke="#b08a4a" stroke-width=".3"/>
+  <g fill="#f6e2a8" stroke="#c9a352" stroke-width=".3"><rect x="-.9" y="${Y(44)}" width="1.8" height="44"/><rect x="19.1" y="${Y(33)}" width="1.8" height="33"/></g>
+  <g stroke="#5f6b7d" stroke-width=".35" fill="#5f6b7d" font-size="3">${ruler}<line x1="-8" x2="-8" y1="${Y(0)}" y2="${Y(40)}"/>${T(-8,Y(40)-2.4,'cm','text-anchor="middle" stroke="none"')}</g>
+  <g fill="#c25300" font-size="3.2"><line x1="-8" x2="72" y1="${Y(20)}" y2="${Y(20)}" stroke="#c25300" stroke-width=".4" stroke-dasharray="1.3 1"/>
+    <circle cx="${xa}" cy="${Y(20)}" r=".8"/>${T(xa+2.5,Y(20)-1.3,'A (꼭대기와 같은 높이)')}</g>
+  <g stroke="#7c8aa0" stroke-width=".3"><line x1="62.6" x2="81.4" y1="${Y(10)}" y2="${Y(10)}" stroke-dasharray="1 .8"/><line x1="62.6" x2="62.6" y1="${Y(9)}" y2="${Y(11)}"/><line x1="81.4" x2="81.4" y1="${Y(9)}" y2="${Y(11)}"/></g>
+  ${T(72,Y(10)-1.2,'지름 20cm','text-anchor="middle" font-size="2.8" fill="#5f6b7d"')}
+  <path d="${d}" fill="none" stroke="#13294b" stroke-width="1.5" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#bcd3ef" stroke-width=".6" stroke-linejoin="round"/>
+  <line id="hl" x1="-8" stroke="#2f7de1" stroke-width=".45" stroke-dasharray=".6 .7"/><path id="hm" fill="#2f7de1"/>
+  <circle id="ball" r="${BR}" fill="url(#steel)" stroke="#3a4352" stroke-width=".25"/>
+  <path d="M${CUPX-2} ${Y(0)}L${CUPX-2} ${Y(7.6)}L${CUPX+7} ${Y(6.3)}L${CUPX+7} ${Y(1.3)}Z" fill="#fff" fill-opacity=".8" stroke="#5f6b7d" stroke-width=".4" stroke-linejoin="round"/>
+  <ellipse cx="${CUPX-2}" cy="${Y(3.8)}" rx=".9" ry="3.8" fill="none" stroke="#5f6b7d" stroke-width=".4"/>
+  ${T(CUPX+2.5,Y(9.5),'종이컵','text-anchor="middle" font-size="3" fill="#5f6b7d"')}`;
+})();
+const ball=$('#coaster #ball');
+function pct(el,v){ el.style.height=Math.max(0,v)/TOP*100+'%'; }
+function draw(){
+  let x,y,pe;
+  if(run.cup){ x=CUPX+2.5; y=BR+.6; pe=0; }
+  else if(run.x!==undefined){ x=run.x+run.nx*BR; y=Math.max(BR,run.y+run.ny*BR); pe=run.y; }
+  else { const a=at(run.s); x=a.x-a.ty*BR; y=a.y+a.tx*BR; pe=a.y; }
+  ball.setAttribute('cx',x.toFixed(2)); ball.setAttribute('cy',Y(y));
+  if(run.cup) return; /* 종이컵에 들어간 순간의 막대를 그대로 둠 */
+  const ke=run.E-pe, lost=run.E0-run.E;
+  pct($('#bPE'),pe); pct($('#bKE'),ke); pct($('#sPE'),pe); pct($('#sKE'),ke); pct($('#sL'),lost); pct($('#sO'),run.E);
+  $('#lcap').classList.toggle('on',lost>0.15);
+}
+function idle(){
+  cancelAnimationFrame(raf); run=newRun(H,FR); draw();
+  const a=at(run.s); $('#hl').setAttribute('x2',a.x); $('#hl').setAttribute('y1',Y(H)); $('#hl').setAttribute('y2',Y(H));
+  $('#hm').setAttribute('d',`M-8 ${Y(H)}l-2.6 -1.5v3z`);
+  $('#hv').textContent=H; $('#ha').textContent=H===20?'= A 높이':'';
+  $('#go1').textContent='놓기';
+  msg('#m1',`출발 높이를 고르고 「놓기」를 눌러요. ${H===20?'지금은 <b>A</b> — 고리 꼭대기와 같은 높이예요.':FR?'지금은 <b>마찰 있음</b>이에요.':'지금은 <b>마찰 없음</b>이에요.'}`);
+}
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000)*SLOW; last=now; const res0=run.res;
+  while(dt>0&&run.mode!=='done'){ const h=Math.min(2e-4,dt); step(run,h); dt-=h; }
+  draw();
+  if(run.res!==res0){
+    if(run.res==='pass'){ msg('#m1',`고리 통과! 출발 ${H}cm`,'good'); confetti(); cheer(); tabs[1].classList.add('done'); }
+    else if(run.res==='fall'){ msg('#m1','꼭대기 전에 떨어졌어요. 꼭대기에서도 움직일 운동 에너지가 남아야 해요','warn'); boo(); }
+    else { msg('#m1','꼭대기까지 못 가고 미끄러져 내려왔어요. 꼭대기에서도 움직일 운동 에너지가 남아야 해요','warn'); boo(); }
+  }
+  if(run.mode!=='done') raf=requestAnimationFrame(frame); else $('#go1').textContent='다시 놓기';
+}
+$('#go1').onclick=()=>{ idle(); audio(); tick(); msg('#m1','쇠구슬이 굴러가요. 막대 세 개가 어떻게 바뀌는지 봐요.'); last=performance.now(); raf=requestAnimationFrame(frame); };
+$('#h').oninput=e=>{ H=+e.target.value; idle(); };
+[0,1].forEach(i=>$('#f'+i).onclick=()=>{ FR=i; $('#f0').classList.toggle('on',!i); $('#f1').classList.toggle('on',!!i); tick(); idle(); });
+idle();
+
+/* ---------- 3 진자 (실제 시간 그대로 : 한 번 왕복 = 2π√(실 길이 m ÷ 9.8)초) ---------- */
+const PIV=-4, TH0=Math.PI/6, WN=['가벼운 추','무거운 추'], recs=[];
+let pL=40, pW=0, pRaf=0, pT0=0, pN=0, seenW=false, seenL=false;
+const per=L=>2*Math.PI*Math.sqrt(L/100/9.8);
+$('#pend').innerHTML=`
+  <g stroke="#a9b6c8" stroke-width=".3" stroke-dasharray="1 1" fill="none"><line x1="0" y1="${PIV}" x2="0" y2="${PIV+46}"/><line x1="0" y1="${PIV}" x2="${46*Math.sin(TH0)}" y2="${PIV+46*Math.cos(TH0)}"/><line x1="0" y1="${PIV}" x2="${-46*Math.sin(TH0)}" y2="${PIV+46*Math.cos(TH0)}"/>
+    <path d="M0 ${PIV+27}A27 27 0 0 0 ${27*Math.sin(TH0)} ${PIV+27*Math.cos(TH0)}" stroke-dasharray="none" stroke="#c25300" stroke-width=".4"/></g>
+  <text x="${30.5*Math.sin(TH0/2)}" y="${PIV+30.5*Math.cos(TH0/2)+1}" font-size="3.2" fill="#c25300" text-anchor="middle">30°</text>
+  <rect x="-36" y="49" width="17" height="3" rx="1" fill="#3a4a66"/><rect x="-30" y="-6" width="2" height="55" rx=".6" fill="#7c8aa0"/>
+  <rect x="-30" y="-6" width="31.5" height="2" rx=".6" fill="#7c8aa0"/><circle cx="0" cy="${PIV}" r=".9" fill="#13294b"/>
+  <line id="str" x1="0" y1="${PIV}" stroke="#5f6b7d" stroke-width=".35"/><circle id="bob" stroke-width=".4"/>`;
+function drawP(th){
+  const x=pL*Math.sin(th), y=PIV+pL*Math.cos(th), b=$('#bob');
+  $('#str').setAttribute('x2',x.toFixed(2)); $('#str').setAttribute('y2',y.toFixed(2));
+  b.setAttribute('cx',x.toFixed(2)); b.setAttribute('cy',y.toFixed(2)); b.setAttribute('r',pW?3.3:2.1);
+  b.setAttribute('fill',pW?'#13294b':'#d5dce6'); b.setAttribute('stroke',pW?'#0a1a33':'#7c8aa0');
+}
+function pShow(t){ const T=per(pL), n=Math.min(10,Math.floor(t/T+1e-9));
+  if(n!==pN){ pN=n; tick(); } $('#tm').textContent=t.toFixed(2); $('#cnt').textContent=n;
+  drawP(TH0*Math.exp(-t/150)*Math.cos(2*Math.PI*t/T)); }
+function pidle(){ cancelAnimationFrame(pRaf); pRaf=0; pN=0; $('#tm').textContent='0.00'; $('#cnt').textContent=0; drawP(TH0); $('#go2').textContent='놓기'; }
+function pframe(now){ const end=10*per(pL), t=(now-pT0)/1000;
+  if(t>=end){ pFinish(); return; } pShow(t); pRaf=requestAnimationFrame(pframe); }
+function pFinish(){
+  cancelAnimationFrame(pRaf); pRaf=0; const t=10*per(pL); pShow(t); $('#go2').textContent='다시 놓기'; ding();
+  const r={L:pL,w:pW,t}; recs.push(r);
+  $('#rec').innerHTML=recs.slice(-5).map(q=>`<tr><td>${q.L}cm</td><td>${WN[q.w]}</td><td>${q.t.toFixed(2)}초</td></tr>`).join('');
+  const same=recs.find(q=>q.L===r.L&&q.w!==r.w), other=recs.find(q=>q.L===(r.L===40?10:r.L===10?40:-1));
+  if(same){ seenW=true; msg('#m2','실 길이가 같으면, 추의 무게가 달라도 10번 왕복 시간은 거의 같아요','good'); }
+  else if(other){ seenL=true; const [a,b]=r.L===40?[r,other]:[other,r];
+    msg('#m2',`실 길이 40cm는 ${a.t.toFixed(2)}초, 10cm는 ${b.t.toFixed(2)}초예요. 실 길이가 4배 길어지면 10번 왕복 시간은 <b>약 2배</b>가 돼요. 4배가 아니에요.`,'good'); }
+  else msg('#m2',`실 길이 ${r.L}cm · ${WN[r.w]} : 10번 왕복에 <b>${r.t.toFixed(2)}초</b>. 이번엔 추를 바꾸거나 실 길이를 바꿔 한 번 더 재 봐요.`);
+  if(seenW&&seenL) done(2);
+}
+function pPick(box,fn){ $$(box+' button').forEach(b=>b.onclick=()=>{ $$(box+' button').forEach(x=>x.classList.toggle('on',x===b)); fn(+b.dataset.v); tick(); pidle(); }); }
+pPick('#oL',v=>pL=v); pPick('#oW',v=>pW=v);
+$('#go2').onclick=()=>{ pidle(); audio(); msg('#m2','추가 출발한 쪽으로 돌아올 때마다 1번이에요. 10번 돌아오면 초시계가 멈춰요.'); pT0=performance.now(); pRaf=requestAnimationFrame(pframe); };
+$('#skip').onclick=()=>{ audio(); pN=10; pFinish(); };
+pidle(); msg('#m2','추를 30°만큼 당겨 두었어요. 「놓기」를 누르면 실제 시간 그대로 흔들려요. 실 길이와 추를 바꿔 가며 10번 왕복 시간을 재요.');
+
+/* ---------- 4 OX 퀴즈 ---------- */
+let qi=0, score=0;
+function showQ(){
+  $('#ox').style.display=''; $('#qn').textContent=qi+1; $('#sc').textContent=score; $('#q').textContent=QS[qi][0];
+  $('#qfb').textContent=''; $('#qfb').className='fb'; $('#next').style.display='none'; $$('#ox button').forEach(b=>b.disabled=false);
+}
+$$('#ox button').forEach(b=>b.onclick=()=>{
+  const [,ans,why]=QS[qi], ok=b.dataset.a===ans; $$('#ox button').forEach(x=>x.disabled=true);
+  if(ok){ score++; ding(); sparkle(b); confetti(14); } else boo();
+  $('#sc').textContent=score; $('#qfb').className='fb '+(ok?'good':'bad');
+  $('#qfb').textContent=(ok?'딩동댕! ':'아쉬워요. 정답은 '+ans+'예요. ')+why;
+  $('#next').textContent=qi<QS.length-1?'다음 문제':'결과 보기'; $('#next').style.display='';
+});
+$('#next').onclick=()=>{
+  if(qi===QS.length){ qi=0; score=0; showQ(); return; }
+  if(++qi<QS.length){ showQ(); return; }
+  $('#q').textContent=`${QS.length}문제 중 ${score}문제를 맞혔어요!`; $('#ox').style.display='none'; $('#qfb').className='fb good';
+  $('#qfb').textContent=score===QS.length?'완벽해요! 다섯 문제를 모두 맞혔어요.':score>=3?'잘했어요! 틀린 문제는 앞의 활동으로 다시 확인해 봐요.':'괜찮아요. 앞의 활동을 다시 해 보고 또 도전해요!';
+  $('#next').textContent='다시 하기'; if(score===QS.length) done(3);
+};
+showQ();
+</script>
+</body>
+</html>
